@@ -20,8 +20,8 @@ Use this guide after `vet-fact` and `place-fact` establish that repository instr
 2. **Reconcile divergent content.** When editable copies differ, route every surviving fact to one canonical owner before replacing either copy; choose the owner from its delivery contract, not its filename.
 3. **Make instructions canonical.** Move the complete current instruction content into `AGENTS.md`, update self-references and headings, then replace the sibling `CLAUDE.md` with the relative link `AGENTS.md`.
 4. **Make project skills canonical.** Move the complete skill under `.agents/skills/<name>/`, then derive the matching Claude delivery:
-   - A skill containing only `SKILL.md` may use `.claude/skills/<name>/SKILL.md -> ../../../.agents/skills/<name>/SKILL.md`.
-   - A skill with scripts, references, or assets must derive every required file. Prefer a whole-directory symlink only after verifying that each supported loader follows directory links; otherwise link each required file or generate and equality-guard the delivery tree.
+   - Link the whole directory: `.claude/skills/<name> -> ../../.agents/skills/<name>`. The shared checker accepts only this link.
+   - When a supported loader cannot follow a directory link, generate the delivery tree and equality-guard it with a repository-specific check.
    - Verify that relative resource paths still resolve from the delivered `SKILL.md`.
 5. **Update current references.** Change canonical filenames, same-change rules, tests, and maintained documentation in the same change. Leave dated records historical unless they claim to be current truth.
 6. **Verify each loader.** Confirm every supported agent discovers root instructions, nested instructions, skills, and referenced resources at the required trigger.
