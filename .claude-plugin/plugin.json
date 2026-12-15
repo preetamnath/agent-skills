@@ -7,6 +7,8 @@
     "./skills/check-coherence",
     "./skills/compress-file",
     "./skills/deep-modules",
+    "./skills/delegate-codex",
+    "./skills/delegate-opencode",
     "./skills/design-critique",
     "./skills/durable-docs-update",
     "./skills/execute-chat",
