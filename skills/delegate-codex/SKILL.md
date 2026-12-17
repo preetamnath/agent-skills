@@ -62,7 +62,7 @@ Use Bash with `run_in_background: true` and absolute paths, and keep the output 
 cd <project> && codex exec -m <model> -c model_reasoning_effort=<effort> <permission flags, if any> -o <reply>.md - < <brief>.md > <run>.log 2>&1
 ```
 
-- Outside a git repository, add `--skip-git-repo-check`.
+- Outside a git repository, add `--skip-git-repo-check` to this command and to every follow-up.
 - Wait until the run exits before you read the reply. A nonzero exit code means it failed; the error is at the end of `<run>.log`.
 - The reply is in `<reply>.md`. The session id is on the `session id:` line of `<run>.log`.
 - If a run fails in work mode, check which files it already changed before you run it again.
