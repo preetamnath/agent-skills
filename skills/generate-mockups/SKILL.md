@@ -65,6 +65,7 @@ Render constraints:
   2. **Project's own CSS, copied in** — never linked by path: a live link drifts with the app and breaks the point-in-time record; app-server paths are dead under `file://`.
   3. **Hand-written inline CSS from the known tokens** — whenever the toolkit can't load ([Fidelity](#fidelity): Approximate), even if project CSS was copied in: match layout and hierarchy, and take component props from authoritative library documentation rather than inventing them.
 - **No decorative external assets** — placeholder boxes for images; no stock photos, icon-pack CDNs, or fonts the project doesn't load itself.
+- **Controls work like the real tool.** A menu holds every real option, and a choice changes what the real tool changes; copy the lists from the project's source. Label a control that does nothing as a picture. When the real build exists, point the user to it instead.
 - Responsive at 375 / 768 / 1024 / 1440. Where layout changes across them, tab the widths rather than making the reader resize and compare from memory.
 
 ### Step 4 — Judge
