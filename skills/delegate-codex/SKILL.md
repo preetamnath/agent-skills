@@ -24,10 +24,10 @@ A model the user names wins. Use the newest version of the chosen family:
 codex debug models | jq -r '.models[] | select(.visibility=="list") | .slug' | grep -E -- '-(sol|astra)$'
 ```
 
-| Effort | Use for |
-|---|---|
-| `medium` | Clear, well-specified work, or a focused question |
-| `high` | Hard, unclear, or multi-file work, or a costly decision |
+| Model | Default effort | Change it when |
+|---|---|---|
+| Sol | `high` | Use `medium` for small, clear, well-specified work |
+| Astra | `medium` | Use `high` for hard, unclear, or multi-file work, or a costly decision |
 
 ### Step 2 — Write the brief
 
