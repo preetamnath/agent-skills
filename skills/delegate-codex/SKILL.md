@@ -18,16 +18,20 @@ Codex runs outside this chat: it sees the brief and the project's files, not thi
 
 Advise needs both flags: with `-s read-only` alone, the user's automatic approval reviewer can still let Codex write files.
 
-A model the user names wins. Use the newest version of the chosen family:
+| Model | ID | Default effort | Change it when |
+|---|---|---|---|
+| Sol | `gpt-6.2-sol` | `high` | Use `medium` for small, clear, well-specified work |
+| Astra | `gpt-6.3-astra` | `medium` | Use `high` for hard, unclear, or multi-file work, or a costly decision |
+
+Use only these two IDs, and run the mode's default model unless the user names the other family, Sol or Astra. Ignore a version number in the request: "GPT 6.2" fits both `gpt-6.2-sol` and an older `gpt-6.2-astra`, and the user often dictates. When you ignore one, say in your reply which model ran.
+
+Before the first run, list the models:
 
 ```bash
 codex debug models | jq -r '.models[] | select(.visibility=="list") | .slug' | grep -E -- '-(sol|astra)$'
 ```
 
-| Model | Default effort | Change it when |
-|---|---|---|
-| Sol | `high` | Use `medium` for small, clear, well-specified work |
-| Astra | `medium` | Use `high` for hard, unclear, or multi-file work, or a costly decision |
+If it shows a Sol or Astra newer than the table, tell the user and offer to update the table; until they agree, use the table's IDs.
 
 ### Step 2 — Write the brief
 
